@@ -6,9 +6,9 @@
 
 | もの | 場所 | 公開中の版 |
 |---|---|---|
-| Panda BI（本体） | https://claude.ai/artifact/T8JngcuKPMTnfCojz8EKGJ （slug d392c608-d07d-4165-ad6d-336a13ada497） | 1796915721-d442 |
-| Panda BI データ活用演習 | https://claude.ai/artifact/DBELwoCApL1Nex6vVBoWpz （slug 629b5338-20b4-46c9-92fd-3eefdd8b5803） | 1796915722-bd3b |
-| Panda BI 企業研究：サンリオ | https://claude.ai/artifact/SAKdcA1ZRPfiEH8Eiq1y58 （slug cbc1a46c-510f-4c25-a90b-0355f76e5b2f） | 1796915723-798b |
+| Panda BI（本体） | https://claude.ai/artifact/T8JngcuKPMTnfCojz8EKGJ （slug d392c608-d07d-4165-ad6d-336a13ada497） | 1796916664-d283 |
+| Panda BI データ活用演習 | https://claude.ai/artifact/DBELwoCApL1Nex6vVBoWpz （slug 629b5338-20b4-46c9-92fd-3eefdd8b5803） | 1796916665-0470 |
+| Panda BI 企業研究：サンリオ | https://claude.ai/artifact/SAKdcA1ZRPfiEH8Eiq1y58 （slug cbc1a46c-510f-4c25-a90b-0355f76e5b2f） | 1796916666-72c2 |
 | 教案（マクドナルド編） | https://claude.ai/artifact/Xv8L8diLFe3KKB5ryppVY3 | 別チャット「教案作成」が編集する |
 | 変更点スライド（12月4日） | https://claude.ai/artifact/Fcghwwg7xDyzJXr5Wm1bvv | 9枚。デザインは「宮崎研究室」 |
 
