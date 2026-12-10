@@ -398,7 +398,7 @@ img.am-guide__face{background:var(--surface);padding:5px;object-fit:contain}
 /* チュートリアル: 右のガイド パネル（Tableau のデータ ガイドの位置） */
 .pb-tut{flex:none;width:288px;min-height:0;display:flex;flex-direction:column;background:var(--surface);box-shadow:inset 1px 0 0 var(--outline-variant)}
 .pb-tut[hidden]{display:none}
-.pb-tut__card{flex:0 1 auto;min-height:0;overflow:auto;padding:0 var(--space-3) var(--space-3);box-shadow:inset 0 -1px 0 var(--outline-variant)}
+.pb-tut__card{word-break:auto-phrase;flex:0 1 auto;min-height:0;overflow:auto;padding:0 var(--space-3) var(--space-3);box-shadow:inset 0 -1px 0 var(--outline-variant)}
 .pb-tut__head{display:flex;align-items:center;gap:var(--space-2);min-height:44px;margin-right:calc(var(--space-2)*-1)}
 .pb-tut__head h2{flex:1;min-width:0;display:flex;align-items:center;gap:var(--space-2);margin:0;font:500 16px/24px var(--font-sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pb-tut__head h2 svg{flex:none;width:18px;height:18px}
@@ -1888,6 +1888,7 @@ function tutCond(c, sh) {
   if (c.filterOnly) { const t = tbl(sh), fl = sh.filters.find(x => x.f === c.filterOnly.f && x.kind === 'set'); if (!t || !fl || t.ix[c.filterOnly.f] == null) return false; const i = t.ix[c.filterOnly.f], ex = new Set(fl.ex.map(String)), left = [...new Set(t.rows.map(r => String(r[i])))].filter(v => !ex.has(v)); return left.length === c.filterOnly.only.length && c.filterOnly.only.every(v => left.includes(String(v))); }
   if (c.colorScale) return (colorCfg(sh).scale || 'value') === c.colorScale;
   if (c.filter) return sh.filters.some(x => x.f === c.filter && (x.kind === 'set' ? x.ex.length > 0 : x.kind === 'top' ? x.n >= 1 : x.lo != null || x.hi != null));
+  if (c.filterRange) { const q = c.filterRange; return sh.filters.some(x => x.kind === 'range' && x.f === q.f && (q.lo === undefined || x.lo === q.lo) && (q.hi === undefined || x.hi === q.hi)); }
   if (c.filterTop) { const q = c.filterTop; return sh.filters.some(x => x.kind === 'top' && x.f === q.f && (q.n == null || x.n === q.n) && (q.dir == null || x.dir === q.dir) && (q.by == null || x.by === q.by) && (q.agg == null || x.agg === q.agg)); }
   if (c.sheetsGrew) return st.sheets.length > tut.n0;
   if (c.filterShown) return sh.filters.some(x => x.f === c.filterShown && x.show);
