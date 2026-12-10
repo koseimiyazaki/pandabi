@@ -6,9 +6,9 @@
 
 | もの | 場所 | 公開中の版 |
 |---|---|---|
-| Panda BI（本体） | https://claude.ai/artifact/T8JngcuKPMTnfCojz8EKGJ （slug d392c608-d07d-4165-ad6d-336a13ada497） | 1796916664-d283 |
-| Panda BI データ活用演習 | https://claude.ai/artifact/DBELwoCApL1Nex6vVBoWpz （slug 629b5338-20b4-46c9-92fd-3eefdd8b5803） | 1796916665-0470 |
-| Panda BI 企業研究：サンリオ | https://claude.ai/artifact/SAKdcA1ZRPfiEH8Eiq1y58 （slug cbc1a46c-510f-4c25-a90b-0355f76e5b2f） | 1796916666-72c2 |
+| Panda BI（本体） | https://claude.ai/artifact/T8JngcuKPMTnfCojz8EKGJ （slug d392c608-d07d-4165-ad6d-336a13ada497） | 1796919006-6568 |
+| Panda BI データ活用演習 | https://claude.ai/artifact/DBELwoCApL1Nex6vVBoWpz （slug 629b5338-20b4-46c9-92fd-3eefdd8b5803） | 1796919007-956f |
+| Panda BI 企業研究：サンリオ | https://claude.ai/artifact/SAKdcA1ZRPfiEH8Eiq1y58 （slug cbc1a46c-510f-4c25-a90b-0355f76e5b2f） | 1796919009-9102 |
 | 教案（マクドナルド編） | https://claude.ai/artifact/Xv8L8diLFe3KKB5ryppVY3 | 別チャット「教案作成」が編集する |
 | 変更点スライド（12月4日） | https://claude.ai/artifact/Fcghwwg7xDyzJXr5Wm1bvv | 9枚。デザインは「宮崎研究室」 |
 
@@ -100,7 +100,7 @@
 
 ## 5. 残っていること
 
-- 教案チャットへの返事待ち：m7 の「＋」のずれ、186 → 187（7-5 の傾向線の一言は、12/11 の見直しで不要になった）（`requests/2026-12-10-m7-v2-tansaku.md` の「教案チャットへ」）
+- 教案チャットとの未解決は、12/11 未明の返事（4d453ef）で片付いた。残りは 4f のデータ ソースの作り直しに合わせた、教案 7-1 の文面（「サマリ」→「サマリを大きく」）
 - 確かめていないこと：教室のPC（1366×768）の実画面での散布図行列の収まり、NPB「盗塁」のサマリとモジュール4のヒストグラムの見比べ
 
 - 画面が狭いと、**「観光_月別_宿泊推移_横」と「_縦」が見分けられない**
