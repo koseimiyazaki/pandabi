@@ -29,7 +29,7 @@
 
 作業用プログラム lessons.py が、教案の内容を書き下して lessons.json を出力する。解説に出す数字は、すべてデータから計算して照合し、合わなければ止まる。モジュール4だけは、教案チャットが直した本文をそのまま読み込んでいる。
 
-いまの構成は、準備（8ステップ・21手順）、モジュール1（13・29）、モジュール2（7・17）、モジュール3（10・40）、モジュール4（9・40）、モジュール5（8・35）、モジュール6（7・31）、モジュール7（7・20）。ステップ番号は「5-3」の形で、モジュールごとに1から数える。
+いまの構成は、準備（8ステップ・21手順）、モジュール1（13・29）、モジュール2（7・17）、モジュール3（10・40）、モジュール4（9・40）、モジュール5（8・35）、モジュール6（7・31）、モジュール7（7・27）。ステップ番号は「5-3」の形で、モジュールごとに1から数える。
 
 1ステップの中は、次の順に並べる。
 
@@ -43,7 +43,7 @@
 - フィルター：`{filter:'項目'}`、`{filterShown:'項目'}`、`{filterOnly:{f:'地方', only:['近畿']}}`（残した値がちょうどこれだけ）、`{filterTop:{f:'都道府県', n:5, dir:'top'|'bottom', by:'人口(人)', agg:'sum'}}`（上位・下位。f 以外は省略可）、`{filterRange:{f:'人口増減率(%)', lo:0.1, hi:…}}`（範囲の最小・最大がちょうどこの値。lo・hi は省略可）
 - 色：`{ramp:'auto'|'seq'|'multi'|'warm'|'div'}`、`{colorSteps:5}`、`{colorScale:'rank'}`、`{colorEdit:true|false}`
 - 地図：`{mapStyle:'inset'|'geo'|'deform'}`
-- そのほか：`{bin:true|false|数}`、`{trend:true}`、`{labels:true}`、`{sort:…}`、`{agg:…}`、`{pane:…}`、`{view:'sheet'}`、`{did:'tabdata'|'undo'…}`（そのボタンを押した）、`{renamed:true}`、`{sheetsGrew:true}`、`{not:{…}}`
+- そのほか：`{bin:true|false|数}`、`{trend:true}`、`{labels:true}`、`{sort:…}`、`{agg:…}`、`{pane:…}`、`{view:'sheet'}`、`{did:'tabdata'|'undo'…}`（そのボタンを押した）、`{renamed:true}`、`{sheetsGrew:true}`、`{not:{…}}`、`{dsSum:true}`（サマリを開いている）、`{hl:[…]}`・`{hlNum:{dir, v}}`（強調）、`{axisZero:false}`
 
 光らせる先：`field:項目名`、`pill:項目名`、`rows`・`cols`・`color` など、`act:ボタン名`（`act:tab`・`act:undo`・`act:tabdata`）、`css:セレクタ`、`in:#viz`（グラフの中）、`pane:data`、`fcard`、`status`、`table`、`mark`。
 
