@@ -1,14 +1,14 @@
 # Panda BI 開発 引き継ぎ
 
-2026-12-10 時点。チャット「Panda BI 開発 001」「002」で進めた作業を、次のチャットへ渡すためのメモ。12月10日から、GitHub のリポジトリ koseimiyazaki/pandabi（private）を正にした。
+2026-12-11 時点。チャット「Panda BI 開発 001」「002」で進めた作業を、次のチャットへ渡すためのメモ。12月10日から、GitHub のリポジトリ koseimiyazaki/pandabi（private）を正にした。
 
 ## 1. ここにあるもの
 
 | もの | 場所 | 公開中の版 |
 |---|---|---|
-| Panda BI（本体） | https://claude.ai/artifact/T8JngcuKPMTnfCojz8EKGJ （slug d392c608-d07d-4165-ad6d-336a13ada497） | 1796913702-2ec9 |
-| Panda BI データ活用演習 | https://claude.ai/artifact/DBELwoCApL1Nex6vVBoWpz （slug 629b5338-20b4-46c9-92fd-3eefdd8b5803） | 1796913703-d411 |
-| Panda BI 企業研究：サンリオ | https://claude.ai/artifact/SAKdcA1ZRPfiEH8Eiq1y58 （slug cbc1a46c-510f-4c25-a90b-0355f76e5b2f） | 1796913705-81a6 |
+| Panda BI（本体） | https://claude.ai/artifact/T8JngcuKPMTnfCojz8EKGJ （slug d392c608-d07d-4165-ad6d-336a13ada497） | 1796915721-d442 |
+| Panda BI データ活用演習 | https://claude.ai/artifact/DBELwoCApL1Nex6vVBoWpz （slug 629b5338-20b4-46c9-92fd-3eefdd8b5803） | 1796915722-bd3b |
+| Panda BI 企業研究：サンリオ | https://claude.ai/artifact/SAKdcA1ZRPfiEH8Eiq1y58 （slug cbc1a46c-510f-4c25-a90b-0355f76e5b2f） | 1796915723-798b |
 | 教案（マクドナルド編） | https://claude.ai/artifact/Xv8L8diLFe3KKB5ryppVY3 | 別チャット「教案作成」が編集する |
 | 変更点スライド（12月4日） | https://claude.ai/artifact/Fcghwwg7xDyzJXr5Wm1bvv | 9枚。デザインは「宮崎研究室」 |
 
@@ -73,9 +73,21 @@
 - 判定 `filterRange` を足した（hist/patch13.py）。チュートリアルの吹き出しを語句の単位で折り返すようにした（同）
 - テストは work/test18.py（3つの画面幅、7-4 の 0 と 0.1 の判定を含む）
 
+## 4d. 12月11日未明：強調・軸・サマリと、モジュール7の作り直し（本体と派生版2つに公開済み）
+
+- 依頼 `requests/2026-12-10-kyocho-jiku-summary.md`（期限を 12/11 に前倒し）と `2026-12-10-m7-v2-tansaku.md` を取り込んだ。報告は両方の依頼ファイルの「開発チャットから」
+- **サマリ**：「データ ソース」に「表／サマリ」のタブ。1列1枚のカード。ビンの幅はヒストグラムの自動の幅と同じ。計算は表ごとに一度（t._sum）。判定 `{dsSum:true}`
+- **軸に 0 を含める**：メジャーのピルのメニュー。切れるのは点と折れ線だけ。**散布図だけ既定で含めない**（Tableau の既定と違う。使い方と用語に書いた）。散布図行列のセルの最小を小さくした。判定 `{axisZero:false}`
+- **強調**：色の小窓。項目は値を選ぶ（検索・値ごとの色）、数値は「ある値より上／下だけ」。ほかはグレー（GREY）。強調中の傾向線は全体で1本。保存形式は colorCfg の `hl`（項目は値の配列と `hlc`、数値は `{dir, v}`）。判定 `{hl:[…]}`、`{hlNum:{dir, v}}`
+- 指示文に「軸は値の幅に合わせて」「兵庫県だけを強調して」「〜が0より上だけを強調して」
+- **m7**：自治_都道府県で、サマリ → 散布図行列 → 1文 → 散布図と傾向線 → 兵庫を強調 → シート名 → 提出（7ステップ・27手順）。前の m7（近畿の地図から横棒）は消した。7-1・7-2 は「＋」を押さない（モジュールのシートが空で始まるため。教案とのずれとして返した）
+- 変更の中身は hist/patch14.py・patch15.py。テストは work/test19.py（test_all.sh の test18 を置き換え。test18.py は前の m7 用で、もう走らせない）
+
 ## 5. 残っていること
 
-- **依頼 `requests/2026-12-10-kyocho-jiku-summary.md`（強調・軸に0を含めない設定・サマリ）が未対応。** 12/18 の授業用。優先は 強調 → 軸 → サマリ
+- 教案チャットへの返事待ち：m7 の「＋」のずれ、7-5 で傾向線がいったん消える一言、186 → 187（`requests/2026-12-10-m7-v2-tansaku.md` の「教案チャットへ」）
+- 確かめていないこと：教室のPC（1366×768）の実画面での散布図行列の収まり、NPB「盗塁」のサマリとモジュール4のヒストグラムの見比べ
+- 散布図行列の x 軸で、隣のセルの端の目盛りの数字が近づく（例：1,300 と 45）。読めるが、気になるなら端の数字を間引く
 
 - 画面が狭いと、**「観光_月別_宿泊推移_横」と「_縦」が見分けられない**
 - 4-7 の解説は「0.25〜10.25個」だが、画面のツールヒントは第3四分位数を「10.3」と出す（表示の丸め。データとは合っている）
