@@ -1717,11 +1717,11 @@ function openColor() {
 }
 function openBin(src) {
   const sh = sheet(), t = tbl(sh), p = findPill(sh, src), auto = binAuto(t, p.f), cur = p.bin.size > 0 ? p.bin.size : '';
-  const a = t.rows.map(r => val(t, r, p.f)).filter(v => typeof v === 'number' && isFinite(v)), lo = a.length ? Math.min(...a) : 0, hi = a.length ? Math.max(...a) : 0;
+  const a = t.rows.filter(r => sh.filters.every(f => pass(f, r, t))).map(r => val(t, r, p.f)).filter(v => typeof v === 'number' && isFinite(v)), lo = a.length ? Math.min(...a) : 0, hi = a.length ? Math.max(...a) : 0;
   openDialog(`<h2 class="am-dialog__title" id="dlgT">ビンのサイズ [${esc(p.f)}]</h2>
    <p class="am-dialog__text">数値を区切る幅です。小さくすると棒が増えて細かく、大きくすると棒が減って大まかになります。</p>
    <label class="am-field"><input class="am-input" id="bW" type="number" step="any" min="0" placeholder=" " value="${esc(cur)}"><span class="am-field__label">ビンのサイズ</span></label>
-   <p class="am-dialog__text">値の範囲は ${esc(fmtN(lo))} 〜 ${esc(fmtN(hi))}。空にすると自動（いまは ${esc(fmtN(auto))}）になります。</p>
+   <p class="am-dialog__text">値の範囲は ${esc(fmtN(lo))} 〜 ${esc(fmtN(hi))}${sh.filters.length ? '（フィルターを通った行）' : ''}。空にすると自動（いまは ${esc(fmtN(auto))}。自動の幅は、絞る前の全部の行で決まります）になります。</p>
    <div class="am-dialog__actions"><button type="button" class="am-btn am-btn--text" data-act="dlgcancel">キャンセル</button><button class="am-btn">適用</button></div>`,
     () => { const x = +$('#bW').value; if ($('#bW').value !== '' && !(x > 0)) return snack('ビンのサイズは、0 より大きい数にします。');
       if (x > 0 && (hi - lo) / x > 400) return snack('ビンが多すぎます。もう少し大きい数にします。');
