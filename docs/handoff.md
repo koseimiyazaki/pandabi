@@ -6,9 +6,9 @@
 
 | もの | 場所 | 公開中の版 |
 |---|---|---|
-| Panda BI（本体） | https://claude.ai/artifact/T8JngcuKPMTnfCojz8EKGJ （slug d392c608-d07d-4165-ad6d-336a13ada497） | 1796921601-b7c6 |
-| Panda BI データ活用演習 | https://claude.ai/artifact/DBELwoCApL1Nex6vVBoWpz （slug 629b5338-20b4-46c9-92fd-3eefdd8b5803） | 1796921602-2431 |
-| Panda BI 企業研究：サンリオ | https://claude.ai/artifact/SAKdcA1ZRPfiEH8Eiq1y58 （slug cbc1a46c-510f-4c25-a90b-0355f76e5b2f） | 1796921603-58f3 |
+| Panda BI（本体） | https://claude.ai/artifact/T8JngcuKPMTnfCojz8EKGJ （slug d392c608-d07d-4165-ad6d-336a13ada497） | 1796922564-daf1 |
+| Panda BI データ活用演習 | https://claude.ai/artifact/DBELwoCApL1Nex6vVBoWpz （slug 629b5338-20b4-46c9-92fd-3eefdd8b5803） | 1796922565-2fea |
+| Panda BI 企業研究：サンリオ | https://claude.ai/artifact/SAKdcA1ZRPfiEH8Eiq1y58 （slug cbc1a46c-510f-4c25-a90b-0355f76e5b2f） | 1796922566-2894 |
 | 教案（マクドナルド編） | https://claude.ai/artifact/Xv8L8diLFe3KKB5ryppVY3 | 別チャット「教案作成」が編集する |
 | 変更点スライド（12月4日） | https://claude.ai/artifact/Fcghwwg7xDyzJXr5Wm1bvv | 9枚。デザインは「宮崎研究室」 |
 
@@ -29,7 +29,7 @@
 
 作業用プログラム lessons.py が、教案の内容を書き下して lessons.json を出力する。解説に出す数字は、すべてデータから計算して照合し、合わなければ止まる。モジュール4だけは、教案チャットが直した本文をそのまま読み込んでいる。
 
-いまの構成は、準備（8ステップ・21手順）、モジュール1（13・29）、モジュール2（7・17）、モジュール3（10・40）、モジュール4（9・40）、モジュール5（8・35）、モジュール6（7・31）、モジュール7（7・25）。ステップ番号は「5-3」の形で、モジュールごとに1から数える。
+いまの構成は、準備（8ステップ・21手順）、モジュール1（13・29）、モジュール2（7・17）、モジュール3（10・40）、モジュール4（9・40）、モジュール5（8・35）、モジュール6（7・31）、モジュール7（7・25）、モジュール8（7・27）。ステップ番号は「5-3」の形で、モジュールごとに1から数える。
 
 1ステップの中は、次の順に並べる。
 
@@ -118,6 +118,11 @@
 - スライダーを動かしている間は画面だけ変え、「適用」で1回だけ記録（元に戻すが1回で戻る）。グラフを隠さないよう、背景を暗くせず「サイズ」の横に出す（狭い画面では下に出す）
 - 指示文：「点を大きめにして」「点を小さめにして」。判定 `{markSize:'bigger'|'smaller'|数}`。使い方と用語に「サイズ」
 - hist/patch20.py、確認は work/t21.py（test_all.sh に追加）
+
+## 4j. 12月11日未明：モジュール8（兵庫県は、全国の中でどんな県か）
+
+- 依頼 `requests/2026-12-11-m8-hyogo-zaisei.md`（期限を今日に繰り上げ）。表は自治_都道府県、7ステップ・27手順。散布図行列 → 兵庫を強調 → 横棒で確かめる → 1文 → 説明の2枚
+- テストは work/test22.py（test_all.sh に追加）
 
 ## 5. 残っていること
 

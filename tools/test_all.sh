@@ -25,6 +25,7 @@ run test14 work/test14.py
 run test16 work/test16.py
 run test17 work/test17.py
 run test20 work/test20.py
+run test22 work/test22.py
 run t17b   work/t17b.py
 run t8     work/t8.py
 run t8b    work/t8b.py http://localhost:8765/index.html
