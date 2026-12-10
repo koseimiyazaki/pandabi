@@ -1091,9 +1091,10 @@ function draw(sh, v, W, H) {
   const binBand = (() => { const b = hasY && !hasX ? colD : hasX && !hasY ? rowD : [], l = b[b.length - 1]; return !!(l && l.bin); })();
   const sc = {};
   for (const p of [...colM, ...rowM]) {
-    const k = pk(p); let lo = 0, hi = 0, z = stacked || axisZero(p, type, v);
+    const k = pk(p); let lo = 0, hi = 0, z = stacked || axisZero(p, type, v); const cut = !z;
     if (stacked) for (const a of idx.values()) { let ps = 0, ng = 0; for (const m of a) { const x = m.m[k] || 0; if (x >= 0) ps += x; else ng += x; } hi = Math.max(hi, ps); lo = Math.min(lo, ng); }
     else for (const m of marks) { const x = m.m[k]; if (x != null) { if (!z) { lo = hi = x; z = true; } hi = Math.max(hi, x); lo = Math.min(lo, x); } }
+    if (cut && lo === hi) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
     sc[k] = nice(lo, hi, 5);
   }
   // geometry
@@ -1167,7 +1168,7 @@ function draw(sh, v, W, H) {
   if (hasX) for (let ci = 0; ci < nc; ci++) colM.forEach((p, mi) => {
     const s = sc[pk(p)], x0 = X(ci, mi), ev = uw < 260 ? 2 : 1;
     if (mi > 0) o.push(L(x0, top, x0, top + plotH));
-    s.ticks.forEach((tk, ti) => { const x = sx(p, ci, mi, tk); o.push(L(x, top, x, top + plotH, tk === 0 ? 'var(--outline)' : 'var(--outline-variant)')); if (ti % ev === 0) o.push(T(x, top + plotH + (colPos === 'bottom' ? colHdrH : 0) + 14 * VS, s.fmt(tk), { anchor: 'middle', px: 11, fill: sub })); });
+    s.ticks.forEach((tk, ti) => { const x = sx(p, ci, mi, tk); o.push(L(x, top, x, top + plotH, tk === 0 ? 'var(--outline)' : 'var(--outline-variant)')); const hw = String(s.fmt(tk)).length * 3.4; if (ti % ev === 0 && !(mtx && ((mi > 0 && x - hw < x0 + 2) || (mi < colM.length - 1 && x + hw > x0 + uw - 2)))) o.push(T(x, top + plotH + (colPos === 'bottom' ? colHdrH : 0) + 14 * VS, s.fmt(tk), { anchor: 'middle', px: 11, fill: sub })); });
     o.push(T(x0 + uw / 2, top + plotH + (colPos === 'bottom' ? colHdrH : 0) + 32 * VS, trunc(plabel(p, sh), uw - 40, 11), { anchor: 'middle', px: 11, fill: sub, w: 500 }));
     if (ci === 0) o.push(axisBtn(p, x0 + uw - 20, top + plotH + (colPos === 'bottom' ? colHdrH : 0) + 21));
   });
@@ -1246,9 +1247,13 @@ function draw(sh, v, W, H) {
       }
     }
     if (sh.trend && type === 'circle' && mx && my) {
-      // Tableau と同じく、色にディメンションがあれば色ごとに1本、なければ全体で1本
-      const hlOn = Array.isArray(colorCfg(sh).hl) && colorCfg(sh).hl.length, cd = mk.color && isD(mk.color) && !hlOn ? pk(mk.color) : null, gs = new Map();
-      for (const m of cell) { const vx = m.m[kx], vy = m.m[ky]; if (vx == null || vy == null) continue; const key = cd ? JSON.stringify(m.d[cd]) : ''; if (!gs.has(key)) gs.set(key, { m, pts: [] }); gs.get(key).pts.push([vx, vy]); }
+      // Tableau と同じく、色にディメンションがあれば色ごとに1本、なければ全体で1本。
+      // ただし、強調しているとき、または、どの色も点が1つずつで色ごとに引けないときは、全体で1本
+      const hlOn = Array.isArray(colorCfg(sh).hl) && colorCfg(sh).hl.length;
+      let cd = mk.color && isD(mk.color) && !hlOn ? pk(mk.color) : null, gs = new Map();
+      const group = () => { gs = new Map(); for (const m of cell) { const vx = m.m[kx], vy = m.m[ky]; if (vx == null || vy == null) continue; const key = cd ? JSON.stringify(m.d[cd]) : ''; if (!gs.has(key)) gs.set(key, { m, pts: [] }); gs.get(key).pts.push([vx, vy]); } };
+      group();
+      if (cd && gs.size > 1 && [...gs.values()].every(g => g.pts.length < 2)) { cd = null; group(); }
       const id = 'pbtc' + (++trendSeq); let out = `<clipPath id="${id}"><rect x="${x0}" y="${y0}" width="${uw}" height="${uh}"/></clipPath><g clip-path="url(#${id})">`, any = false;
       const dom = sc[kx], notes = [], pv = f => f.p == null ? '―' : f.p < 1e-4 ? '< 0.0001' : f.p.toFixed(4);
       for (const g of gs.values()) {
