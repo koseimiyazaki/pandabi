@@ -256,6 +256,11 @@ html,body{height:100%}
 .pb-sumn{margin:var(--space-1) 0 0;font:400 12px/16px var(--font-sans);color:var(--on-surface-variant)}
 .pb-sumnull{margin:var(--space-2) 0 0;font:400 12px/16px var(--font-sans);color:var(--on-surface-variant)}
 .pb-sumnull.is-on{color:var(--error);font-weight:500}
+.am-scrim.is-pop{background:transparent;align-items:flex-start;justify-content:flex-start}
+.am-scrim.is-pop .am-dialog{position:absolute;width:min(360px,calc(100vw - 24px));box-shadow:0 4px 16px rgba(0,0,0,.22)}
+.pb-szrow{display:flex;align-items:center;gap:var(--space-2);margin:var(--space-2) 0 var(--space-4);font:400 13px/20px var(--font-sans);color:var(--on-surface-variant)}
+.pb-szrow input{flex:1;min-width:0;accent-color:var(--primary)}
+.pb-szrow output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums;color:var(--on-surface)}
 .pb-hlrow{display:flex;align-items:center;gap:var(--space-2)}.pb-hlrow label{flex:1;min-width:0}
 .pb-hlrow select{flex:none;max-width:9em}
 .pb-table{border-collapse:collapse;font:400 14px/20px var(--font-sans);font-variant-numeric:tabular-nums}
@@ -847,7 +852,8 @@ function sayParts(sh, v) {
     const bb = ty === 'bar' && (() => { const b = v.rowM.length && !v.colM.length ? v.colD : v.colM.length && !v.rowM.length ? v.rowD : [], l = b[b.length - 1]; return !!(l && l.bin); })();
     const hc = mk.color ? colorCfg(sh).hl : null, hlTxt = !hc ? '' : Array.isArray(hc) ? (hc.length ? list(hc) + 'だけを強調して' : '') : mn(mk.color) + 'が' + fmtN(hc.v) + 'より' + (hc.dir === 'lt' ? '下' : '上') + 'だけを強調して';
     const cut = axisCut(ty) && [...v.colM, ...v.rowM].some(p => !axisZero(p, ty, v));
-    o.form = (ty === 'circle' && v.colM.length && v.rowM.length ? '散布図' : bb ? 'ヒストグラム' : FORM[ty]) + 'にして' + (cut ? '、軸は値の幅に合わせて' : '') + (hlTxt ? '、' + hlTxt : mk.color ? '、' + (isD(mk.color) ? dn(mk.color) : mn(mk.color)) + 'で色分けして' + (() => { const cf = colorCfg(sh); if (!isM(mk.color)) return ''; const a = []; if (cf.lo != null || cf.hi != null) a.push('色の範囲は' + (cf.lo != null ? fmtN(cf.lo) : '最小') + '〜' + (cf.hi != null ? fmtN(cf.hi) : '最大')); if (cf.mid != null) a.push('中心は' + fmtN(cf.mid)); if (cf.steps >= 2) a.push(cf.steps + '段階'); if (cf.scale === 'rank') a.push('順位で色分け'); return a.length ? '（' + a.join('、') + '）' : ''; })() : '');
+    const ksz2 = (ty === 'circle' || ty === 'square' || ty === 'box') && sh.markSize ? (sh.markSize > 1 ? '、点を大きめにして' : sh.markSize < 1 ? '、点を小さめにして' : '') : '';
+    o.form = (ty === 'circle' && v.colM.length && v.rowM.length ? '散布図' : bb ? 'ヒストグラム' : FORM[ty]) + 'にして' + (cut ? '、軸は値の幅に合わせて' : '') + ksz2 + (hlTxt ? '、' + hlTxt : mk.color ? '、' + (isD(mk.color) ? dn(mk.color) : mn(mk.color)) + 'で色分けして' + (() => { const cf = colorCfg(sh); if (!isM(mk.color)) return ''; const a = []; if (cf.lo != null || cf.hi != null) a.push('色の範囲は' + (cf.lo != null ? fmtN(cf.lo) : '最小') + '〜' + (cf.hi != null ? fmtN(cf.hi) : '最大')); if (cf.mid != null) a.push('中心は' + fmtN(cf.mid)); if (cf.steps >= 2) a.push(cf.steps + '段階'); if (cf.scale === 'rank') a.push('順位で色分け'); return a.length ? '（' + a.join('、') + '）' : ''; })() : '');
   }
   const fs = [];
   for (const f of sh.filters) {
@@ -1054,7 +1060,7 @@ function draw(sh, v, W, H) {
     }
   }
   // size
-  let sizeMax = 0; const ksz = mk.size && isM(mk.size) ? pk(mk.size) : null;
+  let sizeMax = 0; const ksz = mk.size && isM(mk.size) ? pk(mk.size) : null, KS = sizePreview != null ? sizePreview : (sh.markSize || 1);
   if (ksz) { sizeMax = Math.max(0, ...marks.map(m => Math.abs(m.m[ksz] || 0))); legend += `<h3>サイズ</h3><ul class="am-legend"><li>${esc(plabel(mk.size, sh))}</li></ul>`; }
   const labelOf = (m, pm) => {
     if (mk.label) { const k = pk(mk.label); return isM(mk.label) ? fmtN(m.m[k]) : fmtD(mk.label, m.d[k]); }
@@ -1300,9 +1306,9 @@ function draw(sh, v, W, H) {
         else o.push(T(px, py, s || 'Abc', { anchor: 'middle', mid: 1, px: 11, i: m.i, fill: mk.color ? c.c : 'var(--on-surface)' }));
       } else if (type === 'square') {
         if (free) { o.push(`<rect x="${x0 + .5}" y="${y0 + .5}" width="${uw - 1}" height="${uh - 1}" fill="${c.c}" ${attr(m)}/>`); o.push(lab(px, py, s == null ? null : trunc(s, uw - 6, 11), { mid: 1, fill: c.dark ? 'var(--on-cat)' : 'var(--on-surface)' })); }
-        else { const z = ksz ? 4 + R(m) * 12 : 6; o.push(`<rect x="${(px - z).toFixed(1)}" y="${(py - z).toFixed(1)}" width="${(2 * z).toFixed(1)}" height="${(2 * z).toFixed(1)}" fill="${c.c}" fill-opacity=".85" ${attr(m)}/>`); o.push(lab(px, py - z - 4, s)); }
+        else { const z = (ksz ? 4 + R(m) * 12 : 6) * KS; o.push(`<rect x="${(px - z).toFixed(1)}" y="${(py - z).toFixed(1)}" width="${(2 * z).toFixed(1)}" height="${(2 * z).toFixed(1)}" fill="${c.c}" fill-opacity=".85" ${attr(m)}/>`); o.push(lab(px, py - z - 4, s)); }
       } else {
-        const rmax = free ? Math.min(uw, uh) / 2 - 3 : 18, r = ksz ? 3 + R(m) * (rmax - 3) : free ? rmax * .6 : type === 'box' ? 4 : 5;
+        const rmax = free ? Math.min(uw, uh) / 2 - 3 : 18, r = (ksz ? 3 + R(m) * (rmax - 3) : free ? rmax * .6 : type === 'box' ? 4 : 5) * (free ? 1 : KS);
         o.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${c.c}" fill-opacity="${type === 'box' ? .55 : .8}" ${attr(m)}/>`); if (free) o.push(lab(px, py - r - 4, s)); else pend.push([px, py, r, s]);
       }
     }
@@ -1409,7 +1415,7 @@ function render() {
    <section class="pb-card" id="filterCard"><h2>フィルター</h2><div class="pb-dropcol" data-drop="filters">${sh.filters.map((f, i) => { const c = col(t, f.f); return c ? `<button class="pb-pill ${c.role === 'dim' ? 'am-cat-1' : 'am-cat-4'}" ${srcAttr({ from: 'filters', i })} data-act="filterpill" title="${esc(f.f)}"><span class="pb-ti">${tIcon(t, f.f)}</span><span>${esc(f.f)}</span></button>` : ''; }).join('') || '<span class="pb-hint">フィールドをここにドラッグ</span>'}</div></section>
    <section class="pb-card" id="marksCard"><h2>マーク</h2>
     <select class="pb-select" id="selMark" aria-label="マーク タイプ">${Object.entries(MARKS).map(([k, n]) => `<option value="${k}"${k === mk.type ? ' selected' : ''}>${n}</option>`).join('')}</select>
-    <div class="pb-slots">${slotKeys.filter(k => k !== 'angle' || mk.type === 'pie' || mk.angle).map(k => `<div class="pb-slot" data-drop="${k}"${k === 'color' ? ' data-act="coloredit" role="button" tabindex="0" title="色の編集"' : ''}>${icon(k)}${SLOTS[k]}</div>`).join('')}</div>
+    <div class="pb-slots">${slotKeys.filter(k => k !== 'angle' || mk.type === 'pie' || mk.angle).map(k => `<div class="pb-slot" data-drop="${k}"${k === 'color' ? ' data-act="coloredit" role="button" tabindex="0" title="色の編集"' : k === 'size' ? ' data-act="sizeedit" role="button" tabindex="0" title="サイズの調整"' : ''}>${icon(k)}${SLOTS[k]}</div>`).join('')}</div>
     <div class="pb-assign">${assigned}</div>
     <hr class="am-divider">
     ${mk.type === 'map' ? `<div class="pb-rowopt" style="flex-direction:column;align-items:stretch;gap:var(--space-1)"><label for="selMap">マップの形</label><select id="selMap" style="flex:none;width:100%;height:40px">${Object.keys(MAPSTYLE).map(k => `<option value="${k}"${k === ((sh.mapStyle === 'tile' ? 'deform' : sh.mapStyle) || 'inset') ? ' selected' : ''}>${MAPSTYLE[k]}</option>`).join('')}</select></div>` : ''}
@@ -1681,6 +1687,25 @@ function pillMenu(el, src) {
   items.push({ divider: 1 }, { label: '削除', icon: 'trash', danger: 1, fn: () => commit(() => takePill(sheet(), src)) });
   openMenu(el, items);
 }
+// マークの大きさ：スライダーを動かしている間は sizePreview で画面だけ変え、「適用」で1回だけ記録する
+let sizePreview = null;
+const sizeTxt = k => '×' + (+k).toFixed(1);
+function openSize() {
+  const sh = sheet(), k = sh.markSize || 1, p = sh.marks.size;
+  openDialog(`<h2 class="am-dialog__title" id="dlgT">サイズ</h2>
+   <p class="am-dialog__text pb-ph">点や四角の大きさを、全体で変えます。${p ? `いまは「${esc(plabel(p, sh))}」の大きさで、点ごとに大きさが変わっています。その全体を大きく・小さくします。` : 'メジャーを「サイズ」にドラッグすると、値の大きさで点ごとに大きさが変わります。'}</p>
+   <div class="pb-szrow"><span>小さく</span><input type="range" id="szR" min="0.4" max="3" step="0.1" value="${k}" aria-label="マークの大きさ"><span>大きく</span><output id="szV">${sizeTxt(k)}</output></div>
+   <div class="am-dialog__actions"><button type="button" class="am-btn am-btn--text" data-act="sizereset" style="margin-right:auto">元の大きさ</button><button type="button" class="am-btn am-btn--text" data-act="sizecancel">キャンセル</button><button class="am-btn">適用</button></div>`,
+    () => { const v = +$('#szR').value; sizePreview = null; commit(() => { const s2 = sheet(); if (Math.abs(v - 1) < 1e-9) delete s2.markSize; else s2.markSize = v; }); });
+  // グラフを隠さないよう、背景を暗くせず、「サイズ」のボタンの横に出す（Tableau の小さなスライダーと同じ）
+  const d = $('#dlg'), f = $('.am-dialog', d), b = $('.pb-slot[data-drop="size"]');
+  d.classList.add('is-pop');
+  if (b && f) { const r = b.getBoundingClientRect(), fw = f.offsetWidth, fh = f.offsetHeight;
+    let x = r.right + 8, y = r.top; if (x + fw > innerWidth - 8) x = Math.max(8, innerWidth - fw - 8);
+    if (y + fh > innerHeight - 8) y = Math.max(8, innerHeight - fh - 8);
+    if (innerWidth < 600) { x = (innerWidth - fw) / 2; y = innerHeight - fh - 8; }
+    f.style.left = x + 'px'; f.style.top = y + 'px'; }
+}
 function openColor() {
   // 色の設定はここだけ。項目を置いたとき・何も置かないときは「色の組」、数値を置いたときはグラデーションなども選ぶ。
   const sh = sheet(), p = sh.marks.color, meas = !!p && isM(p), cf = colorCfg(sh);
@@ -1755,11 +1780,11 @@ function closeMenu(refocus) { const m = $('#menu'); if (m.hidden) return; m.hidd
 
 let dlgOk = null, dlgOpener = null;
 function openDialog(html, ok) {
-  const d = $('#dlg'); dlgOpener = document.activeElement; dlgOk = ok;
+  const d = $('#dlg'); dlgOpener = document.activeElement; dlgOk = ok; d.classList.remove('is-pop');
   d.innerHTML = `<form class="am-dialog" role="dialog" aria-modal="true" aria-labelledby="dlgT">${html}</form>`; d.hidden = false;
   const f = $('input,select,button', d); f && f.focus();
 }
-function closeDialog() { $('#dlg').hidden = true; $('#dlg').innerHTML = ''; if (dlgOpener && dlgOpener.isConnected) dlgOpener.focus(); }
+function closeDialog() { if (sizePreview != null) { sizePreview = null; setTimeout(() => { if (st.view === 'sheet') renderViz(); }); } $('#dlg').classList.remove('is-pop'); $('#dlg').hidden = true; $('#dlg').innerHTML = ''; if (dlgOpener && dlgOpener.isConnected) dlgOpener.focus(); }
 function openFilter(f, idx) {
   const sh = sheet(), t = tbl(sh), c = col(t, f);
   if (idx == null) idx = sh.filters.findIndex(x => x.f === f);
@@ -1902,7 +1927,8 @@ function openHelp() {
    <dt>傾向線</dt><dd>散布図の点の並びに、いちばんよく合う直線を引きます。左の「アナリティクス」タブから「傾向線」をビューにドラッグします。色にディメンションがあると、色ごとに1本ずつ引きます。線はグラフの端から端まで引き、R二乗・P値・相関係数をグラフの左上に書きます。線にマウスを載せると、式も出ます。線を押すと削除できます。線が引けても、原因と結果を示すわけではありません。</dd>
    <dt>強調</dt><dd>言いたいところだけに色を付け、ほかはグレーにします。「色」を押して開く小窓で、項目なら値を選び（例：兵庫県だけ）、数値なら「ある値より上（下）だけ」を選びます。強調しているときの傾向線は、色ごとではなく全体で1本です。</dd>
    <dt>軸に 0 を含める</dt><dd>メジャーのピルのメニューで切り替えます。散布図は、値の幅に合わせて描くのが既定です（0 を含めない）。点がつぶれずに関係が読めます。棒グラフ・ヒストグラムは長さで量を表すので、いつも 0 から描きます。</dd>
-   <dt>サマリ</dt><dd>「データ ソース」の表の見出しの下に、列ごとの分布が小さく出ます。「サマリを大きく」を押すと、上にディメンション（分ける列）、下にメジャー（数値の列）を分けて、1列1枚のカードで一覧できます。探索の最初に、列を一つずつ見るときに使います。</dd>
+   <dt>サイズ</dt><dd>「マーク」の「サイズ」を押すと、点や四角の大きさをスライダーで変えられます。メジャーを「サイズ」にドラッグすると、値の大きさで点ごとに大きさが変わります。</dd>
+<dt>サマリ</dt><dd>「データ ソース」の表の見出しの下に、列ごとの分布が小さく出ます。「サマリを大きく」を押すと、上にディメンション（分ける列）、下にメジャー（数値の列）を分けて、1列1枚のカードで一覧できます。探索の最初に、列を一つずつ見るときに使います。</dd>
    <dt>マイナスの色</dt><dd>「色」に置いたメジャーにマイナスの値があると、0 を境にマイナスは赤、プラスは青の濃淡で塗ります。</dd>
    <dt>マップ</dt><dd>都道府県名の列は、地球のアイコンがつきます。「詳細」に置いてマークを「マップ」にし、「色」にメジャーを置くと塗り分けになります。Tableau では、地名のフィールドをダブルクリックすると地図になります。</dd>
    <dt>表示形式</dt><dd>グラフの種類を選ぶパネル。Tableau でも右上にあります（英語版は Show Me）。</dd>
@@ -1956,6 +1982,9 @@ const acts = {
   fcedit(el) { const i = +el.dataset.i; openFilter(sheet().filters[i].f, i); },
   dlgcancel() { closeDialog(); }, dlgremove() { st.dlgRemove && st.dlgRemove(); },
   coloredit() { openColor(); },
+  sizeedit() { openSize(); },
+  sizereset() { const r = $('#szR'); if (r) { r.value = 1; $('#szV').textContent = sizeTxt(1); sizePreview = 1; renderViz(); } },
+  sizecancel() { sizePreview = null; closeDialog(); renderViz(); },
   colorreset() { closeDialog(); commit(() => { delete sheet().colorCfg; }); },
   ftab(el) { document.querySelectorAll('#dlg [data-act=ftab]').forEach(b => b.setAttribute('aria-selected', b === el)); $('#fPtop').hidden = el.dataset.t !== 'top'; $('#fPset').hidden = el.dataset.t === 'top'; fTopPreview(); },
   chkall() { document.querySelectorAll('#dlg .pb-checks li:not([hidden]) [data-v]').forEach(b => b.checked = true); fqCount(); },
@@ -2035,6 +2064,7 @@ function tutCond(c, sh) {
   if (c.filterOnly) { const t = tbl(sh), fl = sh.filters.find(x => x.f === c.filterOnly.f && x.kind === 'set'); if (!t || !fl || t.ix[c.filterOnly.f] == null) return false; const i = t.ix[c.filterOnly.f], ex = new Set(fl.ex.map(String)), left = [...new Set(t.rows.map(r => String(r[i])))].filter(v => !ex.has(v)); return left.length === c.filterOnly.only.length && c.filterOnly.only.every(v => left.includes(String(v))); }
   if (c.colorScale) return (colorCfg(sh).scale || 'value') === c.colorScale;
   if (c.filter) return sh.filters.some(x => x.f === c.filter && (x.kind === 'set' ? x.ex.length > 0 : x.kind === 'top' ? x.n >= 1 : x.lo != null || x.hi != null));
+  if (c.markSize != null) { const k = sh.markSize || 1; return c.markSize === 'bigger' ? k > 1 : c.markSize === 'smaller' ? k < 1 : Math.abs(k - c.markSize) < 1e-9; }
   if (c.filterRange) { const q = c.filterRange; return sh.filters.some(x => x.kind === 'range' && x.f === q.f && (q.lo === undefined || x.lo === q.lo) && (q.hi === undefined || x.hi === q.hi)); }
   if (c.filterTop) { const q = c.filterTop; return sh.filters.some(x => x.kind === 'top' && x.f === q.f && (q.n == null || x.n === q.n) && (q.dir == null || x.dir === q.dir) && (q.by == null || x.by === q.by) && (q.agg == null || x.agg === q.agg)); }
   if (c.sheetsGrew) return st.sheets.length > tut.n0;
@@ -2230,6 +2260,7 @@ document.addEventListener('keydown', e => {
 // 一覧の検索：打った文字を含む項目だけを見せる。「すべて」「なし」は、見えている項目にだけ効く。
 function fqCount() { const el = $('#fQn'); if (!el) return; const li = [...document.querySelectorAll('#dlg .pb-checks li')], shown = li.filter(x => !x.hidden).length, on = li.filter(x => x.querySelector('input').checked).length; el.textContent = (shown < li.length ? `${li.length.toLocaleString()} 件中 ${shown.toLocaleString()} 件を表示　` : '') + `${on.toLocaleString()} 件を選択`; }
 document.addEventListener('input', e => {
+  if (e.target.id === 'szR') { sizePreview = +e.target.value; $('#szV').textContent = sizeTxt(sizePreview); renderViz(); return; }
   const rb = e.target.closest && e.target.closest('.pb-range');
   if (rb) {
     if (rb.id === 'fRng') { const r = rangeMove(rb, st.dlgRange, e.target.dataset.rr), lo = $('#fLo'), hi = $('#fHi'); lo.value = r.lo; hi.value = r.hi; }

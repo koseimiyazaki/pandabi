@@ -31,5 +31,6 @@ run t8b    work/t8b.py http://localhost:8765/index.html
 run t11    work/t11.py
 run t12    work/t12.py
 run t13d   work/t13d.py
+run t21    work/t21.py
 [ $ok = 1 ] && echo "== すべて OK" || echo "== NG があります（上を見る）"
 exit $((1-ok))

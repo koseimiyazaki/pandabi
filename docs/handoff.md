@@ -43,7 +43,7 @@
 - フィルター：`{filter:'項目'}`、`{filterShown:'項目'}`、`{filterOnly:{f:'地方', only:['近畿']}}`（残した値がちょうどこれだけ）、`{filterTop:{f:'都道府県', n:5, dir:'top'|'bottom', by:'人口(人)', agg:'sum'}}`（上位・下位。f 以外は省略可）、`{filterRange:{f:'人口増減率(%)', lo:0.1, hi:…}}`（範囲の最小・最大がちょうどこの値。lo・hi は省略可）
 - 色：`{ramp:'auto'|'seq'|'multi'|'warm'|'div'}`、`{colorSteps:5}`、`{colorScale:'rank'}`、`{colorEdit:true|false}`
 - 地図：`{mapStyle:'inset'|'geo'|'deform'}`
-- そのほか：`{bin:true|false|数}`、`{trend:true}`、`{labels:true}`、`{sort:…}`、`{agg:…}`、`{pane:…}`、`{view:'sheet'}`、`{did:'tabdata'|'undo'…}`（そのボタンを押した）、`{renamed:true}`、`{sheetsGrew:true}`、`{not:{…}}`、`{dsSum:true}`（サマリを開いている）、`{hl:[…]}`・`{hlNum:{dir, v}}`（強調）、`{axisZero:false}`
+- そのほか：`{bin:true|false|数}`、`{trend:true}`、`{labels:true}`、`{sort:…}`、`{agg:…}`、`{pane:…}`、`{view:'sheet'}`、`{did:'tabdata'|'undo'…}`（そのボタンを押した）、`{renamed:true}`、`{sheetsGrew:true}`、`{not:{…}}`、`{dsSum:true}`（サマリを開いている）、`{hl:[…]}`・`{hlNum:{dir, v}}`（強調）、`{axisZero:false}`、`{markSize:'bigger'|'smaller'|数}`
 
 光らせる先：`field:項目名`、`pill:項目名`、`rows`・`cols`・`color` など、`act:ボタン名`（`act:tab`・`act:undo`・`act:tabdata`）、`css:セレクタ`、`in:#viz`（グラフの中）、`pane:data`、`fcard`、`status`、`table`、`mark`。
 
@@ -110,6 +110,14 @@
 - 言い方を「ディメンション（分ける列）」「メジャー（数値の列）」に統一した（「分ける列」「数の列」だけの書き方をやめた）。サマリの説明、使い方と用語、m7 の 7-2・7-3
 - 「サマリを大きく」のカード一覧を、上にディメンション、下にメジャーの2段に分け、見出しと列の数を出す。hist/patch19.py
 - 今後の文面も、この言い方にそろえる
+
+## 4i. 12月11日未明：マークの大きさ（宮崎さんの要望）
+
+- 「マーク」の「サイズ」を押すと、小さな小窓（スライダー、0.4〜3倍）。Tableau の「サイズ」と同じ。メジャーを置く場所でもあるのは今までどおり（置いたときは、その全体を拡大・縮小）
+- 対象は点・四角・箱ひげ図の点。表の形（セル一杯）と文字は変えない。保存は sheet の `markSize`
+- スライダーを動かしている間は画面だけ変え、「適用」で1回だけ記録（元に戻すが1回で戻る）。グラフを隠さないよう、背景を暗くせず「サイズ」の横に出す（狭い画面では下に出す）
+- 指示文：「点を大きめにして」「点を小さめにして」。判定 `{markSize:'bigger'|'smaller'|数}`。使い方と用語に「サイズ」
+- hist/patch20.py、確認は work/t21.py（test_all.sh に追加）
 
 ## 5. 残っていること
 
