@@ -1,0 +1,20 @@
+{
+ "main": {
+  "slug": "d392c608-d07d-4165-ad6d-336a13ada497",
+  "title": "Panda BI",
+  "url": "https://claude.ai/artifact/T8JngcuKPMTnfCojz8EKGJ",
+  "shared_live": "public"
+ },
+ "ex": {
+  "slug": "629b5338-20b4-46c9-92fd-3eefdd8b5803",
+  "title": "Panda BI データ活用演習",
+  "url": "https://claude.ai/artifact/DBELwoCApL1Nex6vVBoWpz",
+  "shared_live": "public"
+ },
+ "sr": {
+  "slug": "cbc1a46c-510f-4c25-a90b-0355f76e5b2f",
+  "title": "Panda BI 企業研究：サンリオ",
+  "url": "https://claude.ai/artifact/SAKdcA1ZRPfiEH8Eiq1y58",
+  "shared_live": "public"
+ }
+}

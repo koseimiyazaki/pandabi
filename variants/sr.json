@@ -1,0 +1,60 @@
+{
+ "title": "Panda BI 企業研究：サンリオ",
+ "replace": [
+  {
+   "why": "ページの題名",
+   "old": "<title>Panda BI</title>\n",
+   "new": "<title>Panda BI 企業研究：サンリオ</title>\n"
+  },
+  {
+   "why": "検索用の説明（正規表現で置き換える）",
+   "re": "<meta name=\"claude:search\" content=\"[^\"]*\">\\n",
+   "new": "<meta name=\"claude:search\" content=\"企業研究のための、ブラウザで動くデータ可視化の道具。サンリオの業績推移・地域別業績・大株主と、エンタメ企業の比較の表を使い、項目を列・行・マークに置いてグラフを描き、フィルター（値を選ぶ、上位・下位、範囲のスライダー）や色を調整する。AI に頼むときのプロンプト文も表示する。Tableau に似た BI ツール。\">\n"
+  },
+  {
+   "why": "チュートリアルのボタンを隠すための CSS（チュートリアルがないため）",
+   "old": ".pb #btnShowMe svg{width:20px;height:20px}\n",
+   "new": ".pb #btnShowMe svg{width:20px;height:20px}\n.pb #btnTut[hidden]{display:none}\n.pb #btnTut[hidden]+#btnHelp{margin-left:auto}\n"
+  },
+  {
+   "why": "画面左上の題名",
+   "old": "  <h1 class=\"am-appbar__title\">Panda BI</h1>\n",
+   "new": "  <h1 class=\"am-appbar__title\">Panda BI 企業研究：サンリオ</h1>\n"
+  },
+  {
+   "why": "チュートリアルのボタンを隠す",
+   "old": "  <button class=\"am-btn am-btn--text\" data-act=\"tutlist\" id=\"btnTut\"></button>\n",
+   "new": "  <button class=\"am-btn am-btn--text\" data-act=\"tutlist\" id=\"btnTut\" hidden></button>\n"
+  },
+  {
+   "why": "保存キーを本体と分ける（同じブラウザで本体と混ざらないように）",
+   "old": "const LS = 'panda-bi-v1';\n",
+   "new": "const LS = 'panda-bi-sanrio-v1';\n"
+  },
+  {
+   "why": "ヘルプの例をサンリオの数値に",
+   "old": "   <dt>測る</dt><dd>どの数値か（カロリー、価格）。「列」「行」のメジャー。</dd>\n",
+   "new": "   <dt>測る</dt><dd>どの数値か（売上高、営業利益）。「列」「行」のメジャー。</dd>\n"
+  },
+  {
+   "why": "ヘルプの例をサンリオに（赤字の年や地域）",
+   "old": "   <dt>マイナスの色</dt><dd>「色」に置いたメジャーにマイナスの値があると、0 を境にマイナスは赤、プラスは青の濃淡で塗ります。</dd>\n",
+   "new": "   <dt>マイナスの色</dt><dd>「色」に置いたメジャーにマイナスの値があると、0 を境にマイナスは赤、プラスは青の濃淡で塗ります。赤字の年や地域が赤くなります。</dd>\n"
+  },
+  {
+   "why": "「例を見る」で、時期の軸（〜期・年・月）は値の大きさで並べ替えない",
+   "old": "  example() { const t = tbl(sheet()), e = exampleFor(t); if (!e) return snack('このテーブルにはディメンションがありません。'); commit(() => { const s = sheet(), d = newPill(t, e.d), m = newPill(t, e.m); d.sort = { by: 'field', f: m.f, agg: m.agg, dir: 'desc', nested: false }; s.cols = [d]; s.rows = [m]; }); },\n",
+   "new": "  example() { const t = tbl(sheet()), e = exampleFor(t); if (!e) return snack('このテーブルにはディメンションがありません。'); commit(() => { const s = sheet(), d = newPill(t, e.d), m = newPill(t, e.m); if (!/期$|年|月/.test(e.d)) d.sort = { by: 'field', f: m.f, agg: m.agg, dir: 'desc', nested: false }; s.cols = [d]; s.rows = [m]; }); },\n"
+  },
+  {
+   "why": "チュートリアルの進み具合の保存キーを本体と分ける",
+   "old": "const TLS = 'panda-bi-tut';\n",
+   "new": "const TLS = 'panda-bi-sanrio-tut';\n"
+  },
+  {
+   "why": "チュートリアルの判定 c.pane がない（整理の候補）",
+   "old": "  if (c.pane) return (st.pane || 'data') === c.pane;\n",
+   "new": ""
+  }
+ ]
+}

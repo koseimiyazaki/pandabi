@@ -1,0 +1,30 @@
+{
+ "title": "Panda BI データ活用演習",
+ "replace": [
+  {
+   "why": "ページの題名",
+   "old": "<title>Panda BI</title>\n",
+   "new": "<title>Panda BI データ活用演習</title>\n"
+  },
+  {
+   "why": "検索用の説明（本体の説明を変えても当たるよう、正規表現で置き換える）",
+   "re": "<meta name=\"claude:search\" content=\"[^\"]*\">\\n",
+   "new": "<meta name=\"claude:search\" content=\"授業「データ活用演習」用の、ブラウザで動くデータ可視化の道具。就職意識調査の表を使い、項目を列・行・マークに置いて棒グラフなどを描き、フィルター（値を選ぶ、上位・下位、範囲のスライダー）や色を調整する。パンダが手順を案内するチュートリアルと、AI に頼むときのプロンプト文の表示がある。Tableau に似た BI ツールの練習用。\">\n"
+  },
+  {
+   "why": "画面左上の題名",
+   "old": "  <h1 class=\"am-appbar__title\">Panda BI</h1>\n",
+   "new": "  <h1 class=\"am-appbar__title\">Panda BI データ活用演習</h1>\n"
+  },
+  {
+   "why": "チュートリアルの判定 c.pane がない（本体に後から入った。派生版には未反映。整理の候補）",
+   "old": "  if (c.pane) return (st.pane || 'data') === c.pane;\n",
+   "new": ""
+  },
+  {
+   "why": "チュートリアルの判定 c.ex（このフィルターでこの値を外したか）。データ活用演習だけにある",
+   "old": "  if (c.role) { const t = tbl(sh), x = t && t.ix[c.role[0]] != null ? col(t, c.role[0]) : null; return !!x && x.role === c.role[1]; }\n",
+   "new": "  if (c.role) { const t = tbl(sh), x = t && t.ix[c.role[0]] != null ? col(t, c.role[0]) : null; return !!x && x.role === c.role[1]; }\n  if (c.ex) return sh.filters.some(x => x.f === c.ex.f && x.kind === 'set' && x.ex.some(v => v === c.ex.v));\n"
+  }
+ ]
+}
